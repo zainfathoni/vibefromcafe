@@ -99,6 +99,7 @@ const DEFAULT_WHATSAPP_INVITE_TEMPLATE =
   "Hi {{name}}, welcome to Vibe From Cafe. Join our WhatsApp community here: {{group_link}}";
 
 const REFERRAL_SOURCE_LABELS: Record<string, string> = {
+  bancakan: "Bancakan booth",
   friend: "A friend",
   instagram: "Instagram",
   threads: "Threads",
@@ -488,7 +489,7 @@ export default function Admin() {
                     <tr key={submission.id} className="border-t border-vfc-border/70 align-top">
                       <td className="px-4 py-3 font-medium text-vfc-white">{submission.name}</td>
                       <td className="px-4 py-3 text-vfc-white/90">{submission.city}</td>
-                      <td className="px-4 py-3 text-vfc-white/90">{submission.role}</td>
+                      <td className="px-4 py-3 text-vfc-white/90">{submission.role || "-"}</td>
                       <td className="px-4 py-3 text-vfc-white/90">
                         {submission.whatsapp && whatsappInviteUrl ? (
                           <a

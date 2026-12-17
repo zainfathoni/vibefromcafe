@@ -28,17 +28,18 @@ describe("join route", () => {
 
     render(<Join />);
 
-    await userEvent.type(screen.getByLabelText(/name/i), "Immediate Invite");
-    await userEvent.type(screen.getByLabelText(/city/i), "Jogja");
-    await userEvent.type(screen.getByLabelText(/what do you do/i), "Developer");
-    await userEvent.type(screen.getByLabelText(/whatsapp number/i), "0812-3456-789");
-    await userEvent.selectOptions(screen.getByLabelText(/how did you hear about us/i), "instagram");
-    await userEvent.click(screen.getByRole("button", { name: /express interest/i }));
+    await userEvent.type(screen.getByLabelText(/nama/i), "Immediate Invite");
+    await userEvent.type(screen.getByLabelText(/kota/i), "Jogja");
+    await userEvent.type(screen.getByLabelText(/apa kegiatanmu/i), "Developer");
+    await userEvent.type(screen.getByLabelText(/nomor whatsapp/i), "0812-3456-789");
+    await userEvent.selectOptions(screen.getByLabelText(/dari mana kamu tahu VFC/i), "instagram");
+    await userEvent.click(screen.getByRole("button", { name: /kirim pendaftaran/i }));
 
-    const inviteLink = await screen.findByRole("link", { name: /join whatsapp group/i });
+    const inviteLink = await screen.findByRole("link", { name: /gabung grup whatsapp/i });
     expect(inviteLink).toHaveAttribute("href", "https://chat.whatsapp.com/vfc-group");
-    expect(screen.getByText(/you're invited/i)).toBeInTheDocument();
-    expect(screen.queryByText(/queue/i)).not.toBeInTheDocument();
+    expect(screen.getByText(/ini undanganmu/i)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveFocus();
+    expect(screen.queryByText(/antrean/i)).not.toBeInTheDocument();
   });
 
   it("shows a fallback when the invite URL is missing", async () => {
@@ -59,14 +60,15 @@ describe("join route", () => {
 
     render(<Join />);
 
-    await userEvent.type(screen.getByLabelText(/name/i), "Missing Link");
-    await userEvent.type(screen.getByLabelText(/city/i), "Jogja");
-    await userEvent.type(screen.getByLabelText(/what do you do/i), "Developer");
-    await userEvent.type(screen.getByLabelText(/whatsapp number/i), "0812-3456-789");
-    await userEvent.selectOptions(screen.getByLabelText(/how did you hear about us/i), "instagram");
-    await userEvent.click(screen.getByRole("button", { name: /express interest/i }));
+    await userEvent.type(screen.getByLabelText(/nama/i), "Missing Link");
+    await userEvent.type(screen.getByLabelText(/kota/i), "Jogja");
+    await userEvent.type(screen.getByLabelText(/nomor whatsapp/i), "0812-3456-789");
+    await userEvent.selectOptions(screen.getByLabelText(/dari mana kamu tahu VFC/i), "bancakan");
+    expect(screen.queryByLabelText(/apa kegiatanmu/i)).not.toBeInTheDocument();
+    await userEvent.click(screen.getByRole("button", { name: /kirim pendaftaran/i }));
 
-    expect(await screen.findByText(/we received your details/i)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: /join whatsapp group/i })).not.toBeInTheDocument();
+    expect(await screen.findByText(/kami sudah menerima datamu/i)).toBeInTheDocument();
+    expect(screen.getByRole("status")).toHaveFocus();
+    expect(screen.queryByRole("link", { name: /gabung grup whatsapp/i })).not.toBeInTheDocument();
   });
 });

@@ -1,21 +1,52 @@
 @import "tailwindcss";
 
-@theme {
-  --color-vfc-black: #000000;
-  --color-vfc-yellow: #f5c400;
-  --color-vfc-white: #ffffff;
-  --color-vfc-surface: #111111;
-  --color-vfc-border: #222222;
-  --color-vfc-muted: #999999;
+@font-face {
+  font-family: "Barlow Condensed";
+  src: url(/fonts/barlow-condensed-normal.woff2) format("woff2");
+  font-weight: 900;
+  font-display: swap;
+}
 
+@theme {
+  --color-vfc-black: #111110;
+  --color-vfc-yellow: #ffcf0d;
+  --color-vfc-white: #fff;
+  --color-vfc-surface: #21211f;
+  --color-vfc-border: #454541;
+  --color-vfc-muted: #cccac2;
   --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Barlow Condensed", Impact, sans-serif;
 }
 
 body {
   @apply bg-vfc-black text-vfc-white font-sans antialiased;
-  overflow-x: hidden;
 }
 
-a {
-  @apply transition-colors duration-200;
+@layer components {
+  .page-title,
+  .section-title {
+    @apply font-display font-black uppercase leading-none;
+    overflow-wrap: anywhere;
+  }
+
+  .page-title {
+    @apply text-vfc-yellow;
+    font-size: clamp(2.75rem, 1.75rem + 4vw, 5rem);
+  }
+
+  .section-title {
+    font-size: clamp(2rem, 1.6rem + 1vw, 2.4rem);
+  }
+
+  .story {
+    @apply grid items-start gap-5 border-b border-vfc-border py-10 last:border-0 md:grid-cols-[2fr_3fr];
+  }
+
+  .story > div {
+    @apply space-y-5 text-pretty leading-relaxed text-vfc-muted md:text-lg;
+  }
+
+  .story a {
+    @apply underline underline-offset-4 hover:text-vfc-yellow;
+  }
 }

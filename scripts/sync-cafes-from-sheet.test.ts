@@ -54,6 +54,14 @@ function buildCsv(rows: Array<Record<string, string>>) {
 }
 
 describe("transformRows", () => {
+  it("retains verified cities and only translates unchanged notes", () => {
+    const row = makeSheetRow({ "Info Tambahan": "Lebih luas area outdoor-nya" });
+    const [first] = transformRows([{ ...row, Kota: "Depok" }], []);
+    expect(first).toMatchObject({ chapter: "depok", notes: "Area luar lebih luas daripada bagian dalam." });
+    expect(transformRows([row], [first])).toEqual([first]);
+    expect(transformRows([{ ...row, "Info Tambahan": "Tutup sementara." }], [first])[0].notes).toBe("Tutup sementara.");
+  });
+
   it("preserves existing slug, imageUrl, and mapUrl when cafe name matches", () => {
     const rows = [makeSheetRow({ Nama: "The Bean House", Peta: "Maps Value" })];
     const currentCafes = [
@@ -121,7 +129,7 @@ describe("transformRows", () => {
     expect(cafes[0]).toEqual({
       slug: "field-mapping-cafe",
       name: "Field Mapping Cafe",
-      chapter: "jogja",
+      chapter: "unknown",
       map_location: "https://maps.app.goo.gl/mapping",
       espresso_price: "Rp18.000",
       cappuccino_price: null,

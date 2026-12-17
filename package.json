@@ -3,8 +3,9 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "react-router dev",
-    "build": "react-router build",
+    "dev": "npm run slides && react-router dev",
+    "build": "npm run slides && react-router build",
+    "slides": "mkdir -p public/bancakan && marp slides/bancakan/index.md --theme slides/bancakan/theme.css -o public/bancakan/index.html && rm -rf public/bancakan/assets && cp -R slides/bancakan/assets public/bancakan/",
     "start": "react-router-serve ./build/server/index.js",
     "sync:cafes": "node scripts/sync-cafes-from-sheet.mjs",
     "typecheck": "react-router typegen && tsc",
@@ -20,6 +21,7 @@
     "react-router": "^7.3.0"
   },
   "devDependencies": {
+    "@marp-team/marp-cli": "^4.5.1",
     "@react-router/dev": "^7.3.0",
     "@tailwindcss/vite": "^4.0.0",
     "@testing-library/jest-dom": "^6.9.1",

@@ -1,168 +1,141 @@
 import { Link } from "react-router";
-import type { MetaFunction } from "react-router";
-import cafes from "../data/cafes.json";
-import { communities, jakartaMeetup } from "../data/chapters";
 import CafeCard from "../components/CafeCard";
+import cafes from "../data/cafes.json";
+import { communities } from "../data/chapters";
 import type { Cafe } from "../data/types";
 
-export const meta: MetaFunction = () => [
-  { title: "Vibe From Cafe — Navigate the AI Shift Together" },
-  {
-    name: "description",
-    content:
-      "Vibe From Cafe is a support system for tech workers navigating the AI shift — belajar bareng, build side projects, and level up careers sambil ngopi.",
-  },
-];
-
-function getTopCafesByWifi(allCafes: Cafe[], count: number): Cafe[] {
-  return [...allCafes]
-    .filter((c) => c.wifi_speed)
-    .sort((a, b) => {
-      const speedA = parseFloat((a.wifi_speed ?? "0").split(":")[0]);
-      const speedB = parseFloat((b.wifi_speed ?? "0").split(":")[0]);
-      return speedB - speedA;
-    })
-    .slice(0, count);
-}
+const featuredCafes = (cafes as Cafe[])
+  .filter((cafe) => cafe.wifi_speed)
+  .sort(
+    (a, b) => parseFloat(b.wifi_speed ?? "0") - parseFloat(a.wifi_speed ?? "0"),
+  )
+  .slice(0, 4);
 
 export default function Home() {
-  const featuredCafes = getTopCafesByWifi(cafes as Cafe[], 4);
-
   return (
-    <div className="bg-vfc-black">
-      {/* Hero */}
-      <section className="relative overflow-hidden bg-vfc-black py-24 px-4 text-vfc-white">
-        <div className="absolute -top-24 left-1/2 h-72 w-72 -translate-x-1/2 rounded-full bg-vfc-yellow/15 blur-3xl" />
-        <div className="relative max-w-4xl mx-auto text-center">
-          <img
-            src="/logos/vfc-logo-480.jpg"
-            srcSet="/logos/vfc-logo-240.jpg 240w, /logos/vfc-logo-480.jpg 480w"
-            sizes="120px"
-            alt="Vibe From Cafe"
-            className="h-30 w-30 mx-auto mb-8 rounded-xl"
-            width={120}
-            height={120}
-          />
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
-            Navigate the <span className="text-vfc-yellow">AI shift</span> &mdash;
-            together.
+    <>
+      <section className="bg-vfc-yellow text-vfc-black">
+        <div className="mx-auto grid max-w-[35rem] items-center gap-10 px-4 py-8 min-[52rem]:max-w-6xl min-[52rem]:grid-cols-[61%_39%] min-[52rem]:gap-0 min-[52rem]:py-16">
+          <h1 className="relative font-display text-[clamp(5.4rem,0.25rem+26vw,10rem)] leading-[.85] font-black tracking-[-.035em] uppercase min-[52rem]:text-[clamp(6rem,1rem+15vw,13rem)]">
+            Ngopi{" "}
+            <img
+              src="/logos/vfc/cup.png"
+              alt=""
+              className="absolute top-[4%] right-[10%] w-[22%] -rotate-12 rounded-full ring-4 ring-vfc-black"
+            />
+            <br />
+            bareng?
           </h1>
-          <p className="text-lg text-vfc-muted mb-8 max-w-2xl mx-auto">
-            VFC is a community of tech workers who embrace AI instead of fearing
-            it. We learn together, build together, and support each other through
-            the biggest shift in our industry &mdash; sambil ngopi di cafe favorit.
-          </p>
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link
-              to="/cafes"
-              className="inline-block rounded-lg bg-vfc-yellow px-8 py-3 font-semibold text-vfc-black transition-colors hover:bg-yellow-300"
-            >
-              Browse Cafes
-            </Link>
-            <Link
-              to="/join"
-              className="inline-block rounded-lg border-2 border-vfc-yellow px-8 py-3 font-semibold text-vfc-yellow transition-colors hover:bg-vfc-yellow hover:text-vfc-black"
-            >
-              Join the Community
-            </Link>
+          <div className="relative">
+            <img
+              src="/ngopi-bareng.webp"
+              alt="Teman-teman VFC berkumpul di meja panjang di kafe"
+              width={1110}
+              height={600}
+              className="w-full"
+            />
+            <p className="my-6 max-w-[26rem] text-pretty min-[52rem]:mb-8 min-[52rem]:text-lg">
+              “Kamu pakai AI buat apa?” Kalau ngopi bareng Vibe From Cafe, coba
+              tanya teman semeja. Siapa tahu kamu pulang bawa ide buat ngajarin
+              pecahan atau nulis deskripsi produk.
+            </p>
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 font-semibold max-sm:text-[.94rem]">
+              <Link
+                to="/join"
+                className="bg-vfc-black px-4 py-3.5 text-white hover:underline sm:px-5"
+              >
+                Gabung VFC →
+              </Link>
+              <a href="/bancakan/" className="py-3.5 hover:underline">
+                Materi Bancakan ↗
+              </a>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Featured Cafes */}
-      <section className="max-w-6xl mx-auto px-4 py-16">
-        <div className="flex items-center justify-between mb-8">
-          <h2 className="text-2xl font-bold text-vfc-white">
-            Top Cafes by WiFi Speed
-          </h2>
+      <section className="mx-auto grid max-w-6xl gap-8 border-b border-vfc-border px-4 py-12 md:grid-cols-3">
+        {[
+          [
+            "Grup lokal",
+            "Cari grup di kotamu buat janjian ngopi.",
+            "/chapters",
+          ],
+          ["Acara VFC", "Lihat kapan dan di mana kami kumpul.", "/events"],
+          [
+            "Daftar kafe",
+            `Cek Wi-Fi dan colokan di ${cafes.length} kafe sebelum berangkat.`,
+            "/cafes",
+          ],
+        ].map(([title, description, to]) => (
+          <Link key={to} to={to} className="group">
+            <h2 className="section-title text-vfc-yellow group-hover:underline">
+              {title} ↗
+            </h2>
+            <p className="mt-3 text-pretty">{description}</p>
+          </Link>
+        ))}
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 py-16">
+        <h2 className="section-title mb-8">Grup lokal VFC</h2>
+        <div className="grid gap-6 md:grid-cols-3">
+          {[
+            {
+              name: "Jogja",
+              description: "VFC berawal di Jogja pada Februari 2025.",
+            },
+            ...communities,
+          ].map((city) => (
+            <Link
+              key={city.name}
+              to={city.name === "Jogja" ? "/chapters/jogja" : "/chapters"}
+              className="group border-t border-vfc-border py-5 hover:border-vfc-yellow"
+            >
+              <h3 className="mb-2 text-xl font-semibold group-hover:text-vfc-yellow">
+                {city.name}
+              </h3>
+              <p className="text-vfc-muted">{city.description}</p>
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <section className="mx-auto max-w-6xl px-4 pb-16">
+        <div className="mb-8 flex flex-wrap items-center justify-between gap-3">
+          <h2 className="section-title">Kafe dengan Wi-Fi tercepat</h2>
           <Link
             to="/cafes"
-            className="text-sm font-medium text-vfc-muted hover:text-vfc-yellow"
+            className="font-medium text-vfc-muted hover:text-vfc-yellow"
           >
-            View all &rarr;
+            Lihat semua →
           </Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {featuredCafes.map((cafe) => (
             <CafeCard key={cafe.slug} cafe={cafe} />
           ))}
         </div>
       </section>
 
-      {/* Events Placeholder */}
-      <section className="bg-vfc-surface py-16 px-4 border-y border-vfc-border">
-        <div className="max-w-6xl mx-auto text-center">
-          <h2 className="text-2xl font-bold text-vfc-white mb-4">
-            Community Events
-          </h2>
-          <p className="text-vfc-muted mb-6">
-            Explore past meetups, AI sharing sessions, and community gatherings,
-            and check for upcoming events.
-          </p>
-          <Link
-            to="/events"
-            className="text-sm font-medium text-vfc-yellow hover:text-yellow-300"
-          >
-            Check events &rarr;
-          </Link>
-        </div>
-      </section>
-
-      {/* Chapters */}
-      <section className="max-w-6xl mx-auto px-4 py-16">
-        <h2 className="text-2xl font-bold text-vfc-white mb-8">
-          Our Chapters
+      <section className="bg-vfc-yellow px-4 py-16 text-center text-vfc-black">
+        <h2 className="section-title mb-4 text-balance">
+          “Atau ada yang mau sekalian nimbrung juga?”
         </h2>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          <Link
-            to="/chapters/jogja"
-            className="group rounded-xl border border-vfc-border bg-vfc-surface p-6 transition-all hover:border-vfc-yellow"
-          >
-            <h3 className="text-xl font-semibold text-vfc-white group-hover:text-vfc-yellow mb-2">
-              Jogja
-            </h3>
-            <p className="text-vfc-muted text-sm mb-3">
-              {cafes.length}+ cafes reviewed
-            </p>
-            <p className="text-vfc-muted text-sm">
-              The first VFC chapter. Tech workers and builders learning AI
-              together in the heart of Java.
-            </p>
+        <p className="mb-8">
+          Itu{" "}
+          <Link to="/about" className="underline">
+            ajakan pertama Zain di X
           </Link>
-
-          {communities.map((community) => (
-            <Link key={community.name} to="/chapters" className="group rounded-xl border border-vfc-border bg-vfc-surface p-6 transition-all hover:border-vfc-yellow">
-              <p className="mb-2 text-xs font-medium text-vfc-yellow">Local group</p>
-              <h3 className="mb-2 text-xl font-semibold text-vfc-white group-hover:text-vfc-yellow">{community.name}</h3>
-              <p className="text-sm text-vfc-muted">{community.description}</p>
-            </Link>
-          ))}
-          <Link to="/chapters" className="group rounded-xl border border-vfc-border bg-vfc-surface p-6 transition-all hover:border-vfc-yellow">
-            <p className="mb-2 text-xs font-medium text-vfc-yellow">Meetup presence</p>
-            <h3 className="mb-2 text-xl font-semibold text-vfc-white group-hover:text-vfc-yellow">{jakartaMeetup.name}</h3>
-            <p className="text-sm text-vfc-muted">{jakartaMeetup.description}</p>
-          </Link>
-        </div>
+          . Sekarang kami janjian lewat WhatsApp.
+        </p>
+        <Link
+          to="/join"
+          className="inline-block bg-vfc-black px-8 py-3 font-semibold text-white hover:underline"
+        >
+          Minta undangan grup
+        </Link>
       </section>
-
-      {/* CTA */}
-      <section className="border-y border-vfc-border bg-vfc-surface py-16 px-4">
-        <div className="max-w-3xl mx-auto text-center">
-          <h2 className="text-2xl font-bold mb-4">
-            Kamu nggak harus navigate the AI shift sendirian
-          </h2>
-          <p className="text-vfc-muted mb-8">
-            Join VFC support system buat belajar bareng, bangun side projects,
-            dan tumbuh di era AI sambil tetap keep the cafe vibes alive.
-          </p>
-          <Link
-            to="/join"
-            className="inline-block rounded-lg bg-vfc-yellow px-8 py-3 font-semibold text-vfc-black transition-colors hover:bg-yellow-300"
-          >
-            Join the Community
-          </Link>
-        </div>
-      </section>
-    </div>
+    </>
   );
 }

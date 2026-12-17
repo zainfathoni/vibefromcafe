@@ -1,9 +1,12 @@
 import {
+  isRouteErrorResponse,
+  Link,
   Links,
   Meta,
   Outlet,
   Scripts,
   ScrollRestoration,
+  useRouteError,
 } from "react-router";
 import type { LinksFunction, MetaFunction } from "react-router";
 import Nav from "./components/Nav";
@@ -11,9 +14,9 @@ import Footer from "./components/Footer";
 import "./app.css";
 
 const SITE_URL = "https://vibefromcafe.id/";
-const SITE_TITLE = "Vibe From Cafe — Navigate the AI Shift Together";
+const SITE_TITLE = "Vibe From Cafe | Ngopi bareng?";
 const SITE_DESCRIPTION =
-  "Vibe From Cafe is a support system for tech workers navigating the AI shift — belajar bareng, build side projects, and grow careers sambil ngopi di cafe favorit.";
+  "Vibe From Cafe adalah komunitas buat siapa saja yang penasaran sama AI. Kami ketemu di kafe, kenalan, dan saling cerita soal pengalaman pakai AI sehari-hari.";
 const OG_IMAGE_URL = `${SITE_URL}og-image.png`;
 
 export const meta: MetaFunction = () => [
@@ -39,12 +42,6 @@ export const links: LinksFunction = () => [
     rel: "preconnect",
     href: "https://fonts.gstatic.com",
     crossOrigin: "anonymous",
-  },
-  // Preload LCP image (hero logo) to reduce LCP time
-  {
-    rel: "preload",
-    as: "image",
-    href: "/logos/vfc-logo-480.jpg",
   },
 ];
 
@@ -72,12 +69,13 @@ function GoogleFonts() {
 
 export function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
+    <html lang="id">
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/png" href="/favicon.png" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <link rel="icon" type="image/png" href="/logos/vfc/cup.png" />
+        <link rel="apple-touch-icon" href="/logos/vfc/cup.png" />
+        <link rel="preload" href="/fonts/barlow-condensed-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <Meta />
         <Links />
         <GoogleFonts />
@@ -95,4 +93,17 @@ export function Layout({ children }: { children: React.ReactNode }) {
 
 export default function App() {
   return <Outlet />;
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+  const missing = isRouteErrorResponse(error) && error.status === 404;
+  return (
+    <div className="mx-auto max-w-6xl px-4 py-16">
+      <h1 className="mb-6 text-3xl font-semibold">
+        {missing ? "Halaman tidak ditemukan" : "Halaman gagal dimuat"}
+      </h1>
+      <Link to="/" className="text-vfc-yellow hover:underline">Kembali ke beranda</Link>
+    </div>
+  );
 }

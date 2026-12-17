@@ -1,17 +1,18 @@
 import { Link } from "react-router";
+import { cafeLocation, WifiSpeed } from "../components/CafeCard";
 import cafes from "../data/cafes.json";
 import type { Cafe } from "../data/types";
 import type { Route } from "./+types/cafes.$slug";
 
 export const meta: Route.MetaFunction = ({ data }) => {
   if (!data) {
-    return [{ title: "Cafe Not Found — Vibe From Cafe" }];
+    return [{ title: "Kafe tidak ditemukan — Vibe From Cafe" }];
   }
   return [
     { title: `${data.cafe.name} — Vibe From Cafe` },
     {
       name: "description",
-      content: `${data.cafe.name} in ${data.cafe.map_location ?? "Jogja"} — WiFi, amenities, and prices for tech workers and builders.`,
+      content: `${data.cafe.name}, ${cafeLocation(data.cafe)}. Cek kecepatan Wi-Fi, fasilitas, dan harga minuman.`,
     },
   ];
 };
@@ -19,18 +20,12 @@ export const meta: Route.MetaFunction = ({ data }) => {
 export function clientLoader({ params }: Route.ClientLoaderArgs) {
   const cafe = (cafes as Cafe[]).find((c) => c.slug === params.slug);
   if (!cafe) {
-    throw new Response("Cafe not found", { status: 404 });
+    throw new Response("Kafe tidak ditemukan", { status: 404 });
   }
   return { cafe };
 }
 
-function Badge({
-  label,
-  active,
-}: {
-  label: string;
-  active: boolean | null;
-}) {
+function Badge({ label, active }: { label: string; active: boolean | null }) {
   if (active === null) return null;
   return (
     <span
@@ -45,13 +40,7 @@ function Badge({
   );
 }
 
-function PriceRow({
-  label,
-  price,
-}: {
-  label: string;
-  price: string | null;
-}) {
+function PriceRow({ label, price }: { label: string; price: string | null }) {
   if (!price) return null;
   return (
     <div className="flex justify-between border-b border-vfc-border py-2">
@@ -72,7 +61,8 @@ function isSafeUrl(url: string): boolean {
 
 function safeMapUrl(cafe: Cafe): string | undefined {
   if (cafe.mapUrl && isSafeUrl(cafe.mapUrl)) return cafe.mapUrl;
-  if (cafe.map_location?.startsWith("http") && isSafeUrl(cafe.map_location)) return cafe.map_location;
+  if (cafe.map_location?.startsWith("http") && isSafeUrl(cafe.map_location))
+    return cafe.map_location;
   return undefined;
 }
 
@@ -82,117 +72,109 @@ export default function CafeDetail({ loaderData }: Route.ComponentProps) {
     cafe.espresso_price || cafe.cappuccino_price || cafe.americano_price;
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-10">
-      <Link
-        to="/cafes"
-        className="mb-6 inline-block text-sm text-vfc-muted hover:text-vfc-yellow"
-      >
-        &larr; Back to Cafes
-      </Link>
-
-      {cafe.imageUrl && (
-        <img
-          src={cafe.imageUrl}
-          alt={cafe.name}
-          className="mb-6 h-56 w-full rounded-xl object-cover"
-        />
-      )}
-
-      <h1 className="mb-2 text-3xl font-bold text-vfc-white">{cafe.name}</h1>
-
-      {cafe.map_location && (
-        <p className="mb-6 text-vfc-muted">{cafe.map_location}</p>
-      )}
-
-      {/* WiFi Speed */}
-      {cafe.wifi_speed && (
-        <div className="mb-6 rounded-xl border border-vfc-border bg-vfc-surface p-5">
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-vfc-muted">
-            WiFi Speed
-          </h2>
-          <p className="text-2xl font-bold text-vfc-yellow">
-            {cafe.wifi_speed}{" "}
-            <span className="text-sm font-normal text-vfc-muted">Mbps</span>
-          </p>
-          {cafe.wifi_speed.includes(":") && (
-            <p className="mt-1 text-xs text-vfc-muted">
-              Format: download : upload
-            </p>
-          )}
-        </div>
-      )}
-
-      {/* Prices */}
-      {hasPrices && (
-        <div className="mb-6 rounded-xl border border-vfc-border bg-vfc-surface p-5">
-          <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-vfc-muted">
-            Prices
-          </h2>
-          <PriceRow label="Espresso" price={cafe.espresso_price} />
-          <PriceRow label="Cappuccino" price={cafe.cappuccino_price} />
-          <PriceRow label="Americano" price={cafe.americano_price} />
-        </div>
-      )}
-
-      {/* Amenities */}
-      <div className="mb-6 rounded-xl border border-vfc-border bg-vfc-surface p-5">
-        <h2 className="mb-3 text-sm font-semibold uppercase tracking-wide text-vfc-muted">
-          Amenities
-        </h2>
-        <div className="flex flex-wrap gap-2">
-          <Badge label="Musholla" active={cafe.has_prayer_room} />
-          <Badge label="AC Room" active={cafe.has_ac} />
-          <Badge label="Power Outlets" active={cafe.has_power_outlets} />
-          <Badge label="Private Room" active={cafe.has_private_room} />
-          <Badge label="Background Music" active={cafe.background_music} />
-          <Badge label="Quiet Vibes" active={cafe.quiet_vibes} />
-          <Badge label="Kids Area" active={cafe.has_kids_area} />
-        </div>
-      </div>
-
-      {/* Notes */}
-      {cafe.notes && (
-        <div className="mb-6 rounded-xl border border-vfc-yellow/40 bg-vfc-surface p-5">
-          <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-vfc-yellow">
-            Notes
-          </h2>
-          <p className="text-vfc-white">{cafe.notes}</p>
-        </div>
-      )}
-
-      {/* Map Link */}
-      {(cafe.mapUrl || cafe.map_location) && (
-        <a
-          href={
-            safeMapUrl(cafe)
-              ?? `https://www.google.com/maps/search/${encodeURIComponent(cafe.name + " " + (cafe.map_location ?? "") + " Jogja")}`
-          }
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 rounded-lg bg-vfc-yellow px-5 py-2.5 font-medium text-vfc-black transition-colors hover:bg-yellow-300"
+    <div className="max-w-6xl mx-auto grid items-start gap-8 px-4 py-10 lg:grid-cols-2 lg:py-16">
+      <header>
+        <Link
+          to="/cafes"
+          className="mb-6 inline-block text-sm text-vfc-muted hover:text-vfc-yellow"
         >
-          <svg
-            className="w-4 h-4"
-            fill="none"
-            stroke="currentColor"
-            viewBox="0 0 24 24"
+          &larr; Kembali ke daftar kafe
+        </Link>
+
+        {cafe.imageUrl && (
+          <img
+            src={cafe.imageUrl}
+            alt={cafe.name}
+            className="mb-6 aspect-video w-full object-cover grayscale"
+          />
+        )}
+
+        <h1 className="page-title mb-2">{cafe.name}</h1>
+
+        <p className="text-lg wrap-anywhere text-vfc-muted">
+          {cafeLocation(cafe)}
+        </p>
+      </header>
+      <div className="space-y-6 border-t-4 border-vfc-yellow pt-6">
+        {/* Kecepatan Wi-Fi */}
+        {cafe.wifi_speed && (
+          <div className="border-b border-vfc-border pb-6">
+            <h2 className="section-title mb-3">Kecepatan Wi-Fi</h2>
+            <WifiSpeed speed={cafe.wifi_speed} />
+            <p className="mt-2 text-sm text-vfc-muted">
+              ↓ Unduh {cafe.wifi_speed.includes(":") && " · ↑ Unggah"}
+            </p>
+          </div>
+        )}
+
+        {/* Prices */}
+        {hasPrices && (
+          <div>
+            <h2 className="section-title mb-3">Harga minuman</h2>
+            <PriceRow label="Espresso" price={cafe.espresso_price} />
+            <PriceRow label="Cappuccino" price={cafe.cappuccino_price} />
+            <PriceRow label="Americano" price={cafe.americano_price} />
+          </div>
+        )}
+
+        {/* Amenities */}
+        <div>
+          <h2 className="section-title mb-3">Fasilitas</h2>
+          <div className="flex flex-wrap gap-2">
+            <Badge label="Musala" active={cafe.has_prayer_room} />
+            <Badge label="Ruang ber-AC" active={cafe.has_ac} />
+            <Badge label="Colokan" active={cafe.has_power_outlets} />
+            <Badge label="Ruang pribadi" active={cafe.has_private_room} />
+            <Badge label="Musik latar" active={cafe.background_music} />
+            <Badge label="Suasana tenang" active={cafe.quiet_vibes} />
+            <Badge label="Area bermain anak" active={cafe.has_kids_area} />
+          </div>
+        </div>
+
+        {/* Notes */}
+        {cafe.notes && (
+          <div className="mb-6 rounded-xl border border-vfc-yellow/40 bg-vfc-surface p-5">
+            <h2 className="mb-2 text-sm font-semibold uppercase tracking-wide text-vfc-yellow">
+              Catatan
+            </h2>
+            <p className="text-vfc-white">{cafe.notes}</p>
+          </div>
+        )}
+
+        {/* Map Link */}
+        {(cafe.mapUrl || cafe.map_location || cafe.chapter !== "unknown") && (
+          <a
+            href={
+              safeMapUrl(cafe) ??
+              `https://www.google.com/maps/search/${encodeURIComponent(`${cafe.name} ${cafe.chapter === "unknown" ? cafe.map_location : cafeLocation(cafe)}`)}`
+            }
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 bg-vfc-yellow px-5 py-3 font-semibold text-vfc-black hover:bg-yellow-300"
           >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
-            />
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              strokeWidth={2}
-              d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
-            />
-          </svg>
-          View on Google Maps
-        </a>
-      )}
+            <svg
+              className="w-4 h-4"
+              fill="none"
+              stroke="currentColor"
+              viewBox="0 0 24 24"
+            >
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"
+              />
+              <path
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                strokeWidth={2}
+                d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"
+              />
+            </svg>
+            Buka di Google Maps
+          </a>
+        )}
+      </div>
     </div>
   );
 }

@@ -46,6 +46,21 @@ function createContext({
 }
 
 describe("join api", () => {
+  it.each([["bancakan", 200], ["instagram", 400]] as const)("checks the activity requirement for %s", async (referralSource, status) => {
+    const kv = new MockKvNamespace();
+    const request = new Request("https://example.com/api/join", {
+      method: "POST",
+      body: JSON.stringify({ name: "Tamu", city: "Solo", whatsapp: "000", referralSource }),
+    });
+    const response = await onRequestPost(createContext({ request, env: { VFC_SUBMISSIONS: kv } }));
+    expect(response.status).toBe(status);
+    if (status === 200) {
+      expect(JSON.parse(kv.entries()[0][1])).toMatchObject({ referralSource, role: "" });
+    } else {
+      expect(kv.entries()).toHaveLength(0);
+    }
+  });
+
   it("stores successful submissions as invited and returns WhatsApp invite config", async () => {
     const kv = new MockKvNamespace();
 

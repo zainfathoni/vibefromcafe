@@ -33,7 +33,7 @@
     "has_private_room": false,
     "has_ac": false,
     "has_power_outlets": true,
-    "notes": "Outdoor, kipas alami"
+    "notes": "Duduk di luar, kena angin sepoi-sepoi."
   },
   {
     "slug": "kopi-pandan-arang",
@@ -123,7 +123,7 @@
     "has_private_room": true,
     "has_ac": true,
     "has_power_outlets": null,
-    "notes": "virtual office 400rb/bln"
+    "notes": "Sewa kantor virtual Rp400.000 per bulan."
   },
   {
     "slug": "infini-space",
@@ -141,7 +141,7 @@
     "has_private_room": null,
     "has_ac": false,
     "has_power_outlets": true,
-    "notes": "50rb/hari"
+    "notes": "Rp50.000 per hari."
   },
   {
     "slug": "kedai-berdikari",
@@ -321,7 +321,7 @@
     "has_private_room": null,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "Lebih luas area outdoor-nya"
+    "notes": "Area luar lebih luas daripada bagian dalam."
   },
   {
     "slug": "ethikopia-coffeebay",
@@ -375,7 +375,7 @@
     "has_private_room": true,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "Buka dari jam 7, colokan sedikit dan agak jauh dari meja"
+    "notes": "Buka jam 7. Colokannya sedikit dan agak jauh dari meja."
   },
   {
     "slug": "saka-coffee-yogyakarta",
@@ -719,7 +719,7 @@
     "has_private_room": false,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "Buka dari jam 7"
+    "notes": "Buka jam 7."
   },
   {
     "slug": "internet-learning-cafe",
@@ -827,7 +827,7 @@
     "has_private_room": false,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "Parkir mobil cuma 2 slot"
+    "notes": "Tempat parkir cuma muat dua mobil."
   },
   {
     "slug": "tala-kopi-umy",
@@ -845,12 +845,12 @@
     "has_private_room": true,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "Parkir Mobil Banyak"
+    "notes": "Tempat parkir mobil luas."
   },
   {
     "slug": "flash-coffee-bukit-duri-tebet",
     "name": "Flash Coffee -  Bukit Duri Tebet",
-    "chapter": "jogja",
+    "chapter": "jakarta",
     "map_location": "Flash Coffee - Bukit Duri Tebet",
     "espresso_price": null,
     "cappuccino_price": null,
@@ -863,12 +863,12 @@
     "has_private_room": true,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "2 slot"
+    "notes": "Dua tempat parkir."
   },
   {
     "slug": "arah-coffee-tebet",
     "name": "ARAH Coffee Tebet",
-    "chapter": "jogja",
+    "chapter": "jakarta",
     "map_location": "ARAH Coffee Tebet",
     "espresso_price": null,
     "cappuccino_price": null,
@@ -881,12 +881,12 @@
     "has_private_room": false,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "3-4 slot"
+    "notes": "Tiga sampai empat tempat parkir."
   },
   {
     "slug": "savio-coffee-eatery",
     "name": "Savio Coffee & Eatery",
-    "chapter": "jogja",
+    "chapter": "depok",
     "map_location": "SAVIO coffee and eatery",
     "espresso_price": "Rp15.000",
     "cappuccino_price": "Rp28.000",
@@ -899,12 +899,12 @@
     "has_private_room": false,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "Setiap sudut ada colokan, termasuk meja bersama. Area outdoor khusus smoking. Sayangnya toilet juga di dekat outdoor, sehingga bau rokoknya selalu masuk ke toilet"
+    "notes": "Ada colokan di tiap sudut, termasuk di meja bersama. Toilet dekat area merokok di luar, jadi bau rokok masuk ke toilet."
   },
   {
     "slug": "dopamine-avenue",
     "name": "Dopamine Avenue",
-    "chapter": "jogja",
+    "chapter": "depok",
     "map_location": "https://maps.app.goo.gl/Wtr2yCkHpKLtKKh67?g_st=ic",
     "espresso_price": null,
     "cappuccino_price": null,
@@ -1156,7 +1156,7 @@
   {
     "slug": "muyen-coffee-roastery-tebet",
     "name": "Muyen Coffee & Roastery Tebet",
-    "chapter": "jogja",
+    "chapter": "jakarta",
     "map_location": "Muyen Coffee and Roastery Tebet",
     "espresso_price": null,
     "cappuccino_price": null,
@@ -1169,12 +1169,12 @@
     "has_private_room": true,
     "has_ac": true,
     "has_power_outlets": true,
-    "notes": "Parkir mobil cuma 3 slot. Dekat stasiun Tebet"
+    "notes": "Dekat Stasiun Tebet. Tempat parkir cuma muat tiga mobil."
   },
   {
     "slug": "mattea-social-space-blok-m",
     "name": "Mattea Social Space - Blok M",
-    "chapter": "jogja",
+    "chapter": "jakarta",
     "map_location": "Mattea Social Space - Blok M",
     "espresso_price": null,
     "cappuccino_price": null,

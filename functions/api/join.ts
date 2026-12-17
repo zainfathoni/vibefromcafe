@@ -7,7 +7,7 @@ interface Env {
 interface SubmissionBody {
   name: string;
   city: string;
-  role: string;
+  role?: string;
   whatsapp: string;
   referralSource: string;
   referralName?: string;
@@ -59,9 +59,10 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     return Response.json({ error: "Invalid JSON" }, { status: 400 });
   }
 
-  const { name, city, role, whatsapp, referralSource, referralName } = body;
+  const { name, city, role = "", whatsapp, referralSource, referralName } = body;
 
-  if (!name?.trim() || !city?.trim() || !role?.trim() || !whatsapp?.trim() || !referralSource?.trim()) {
+  if (!name?.trim() || !city?.trim() || !whatsapp?.trim() || !referralSource?.trim() ||
+      (referralSource !== "bancakan" && !role?.trim())) {
     return Response.json({ error: "All required fields must be filled" }, { status: 400 });
   }
 
@@ -73,7 +74,7 @@ export const onRequestPost: PagesFunction<Env> = async (context) => {
     id,
     name: name.trim(),
     city: city.trim(),
-    role: role.trim(),
+    role: role?.trim() ?? "",
     whatsapp: whatsapp.trim(),
     referralSource: referralSource.trim(),
     ...((referralSource === "friend" || referralSource === "other") && referralName?.trim()
