@@ -2,11 +2,11 @@ import { useState, type FormEvent } from "react";
 import type { MetaFunction } from "react-router";
 
 export const meta: MetaFunction = () => [
-  { title: "Join — Vibe From Cafe" },
+  { title: "Gabung — Vibe From Cafe" },
   {
     name: "description",
     content:
-      "Join Vibe From Cafe support system for tech workers navigating the AI shift through learning, building, and trusted referrals.",
+      "Baru mau coba AI? Minta undangan grup WhatsApp Vibe From Cafe buat janjian ngopi di kotamu.",
   },
 ];
 
@@ -25,8 +25,6 @@ type WhatsappInviteConfig = {
 };
 
 type JoinResponse = {
-  error?: string;
-  success?: boolean;
   whatsappInvite?: Partial<WhatsappInviteConfig>;
 };
 
@@ -40,22 +38,27 @@ const initialForm: InterestForm = {
 };
 
 const REFERRAL_SOURCES = [
-  { value: "friend", label: "A friend" },
+  { value: "bancakan", label: "Stan Bancakan" },
+  { value: "friend", label: "Teman" },
   { value: "instagram", label: "Instagram" },
   { value: "threads", label: "Threads" },
   { value: "twitter", label: "X (Twitter)" },
   { value: "github", label: "GitHub" },
-  { value: "other", label: "Other" },
+  { value: "other", label: "Lainnya" },
 ];
 
 export default function Join() {
   const [form, setForm] = useState<InterestForm>(initialForm);
   const [submitted, setSubmitted] = useState(false);
-  const [whatsappInvite, setWhatsappInvite] = useState<WhatsappInviteConfig | null>(null);
+  const [whatsappInvite, setWhatsappInvite] =
+    useState<WhatsappInviteConfig | null>(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  function updateField<K extends keyof InterestForm>(key: K, value: InterestForm[K]) {
+  function updateField<K extends keyof InterestForm>(
+    key: K,
+    value: InterestForm[K],
+  ) {
     setForm((prev) => ({ ...prev, [key]: value }));
   }
 
@@ -71,41 +74,68 @@ export default function Join() {
         body: JSON.stringify(form),
       });
 
-      const data = await response.json() as JoinResponse;
-
       if (!response.ok) {
-        throw new Error(data.error ?? "Something went wrong");
+        setError(
+          response.status === 400
+            ? "Lengkapi semua kolom wajib."
+            : "Pendaftaran gagal. Coba lagi nanti.",
+        );
+        return;
       }
 
+      const data = (await response.json()) as JoinResponse;
       setWhatsappInvite({
         groupInviteUrl: data.whatsappInvite?.groupInviteUrl?.trim() ?? "",
         messageTemplate: data.whatsappInvite?.messageTemplate?.trim() ?? "",
       });
       setSubmitted(true);
-    } catch (err) {
-      setError(err instanceof Error ? err.message : "Something went wrong. Please try again.");
+    } catch {
+      setError(
+        "Formulir belum terkirim. Periksa koneksi internetmu dan coba lagi.",
+      );
     } finally {
       setLoading(false);
     }
   }
 
   return (
-    <div className="max-w-3xl mx-auto px-4 py-16">
-      <div className="mb-12 text-center">
-        <h1 className="mb-4 text-3xl font-bold text-vfc-white">Join Vibe From Cafe</h1>
-        <p className="mx-auto max-w-xl text-lg text-vfc-muted">
-          Kamu nggak sendirian menghadapi AI shift. Isi form ini buat gabung ke circle tech workers yang belajar, build, dan grow bareng.
+    <div className="mx-auto grid max-w-6xl items-start gap-5 px-4 py-6 lg:grid-cols-2 lg:gap-16 lg:py-14">
+      <div>
+        <h1 className="page-title mb-4 text-balance lg:text-8xl">
+          Gabung Vibe From Cafe
+        </h1>
+        <p className="max-w-md text-pretty text-vfc-muted lg:text-lg">
+          Penasaran sama AI? Kamu boleh ikut meski belum pernah pakai. Kami
+          biasanya janjian lewat WhatsApp. Isi formulir ini buat minta undangan grup.
         </p>
+        <img
+          src="/ngopi-bareng.webp"
+          alt="Teman-teman VFC di kafe"
+          width={1110}
+          height={600}
+          className="mt-8 hidden w-full lg:block"
+        />
       </div>
 
-      <div className="mb-10 rounded-2xl border border-vfc-border bg-vfc-surface p-6">
+      <div className="border-t-4 border-vfc-yellow pt-5">
         {submitted ? (
-          <div className="text-center">
+          <div
+            role="status"
+            tabIndex={-1}
+            ref={(panel) => {
+              panel?.focus({ preventScroll: true });
+              panel?.scrollIntoView?.({ block: "nearest" });
+            }}
+            className="scroll-mt-24 bg-vfc-surface p-6 focus-visible:outline-vfc-yellow"
+          >
             {whatsappInvite?.groupInviteUrl ? (
               <>
-                <h2 className="mb-3 text-2xl font-semibold text-vfc-yellow">You&apos;re invited!</h2>
+                <h2 className="mb-3 text-2xl font-semibold text-vfc-yellow">
+                  Ini undanganmu!
+                </h2>
                 <p className="mx-auto mb-6 max-w-xl text-vfc-muted">
-                  We received your details. Join the WhatsApp group now to continue onboarding with the VFC community.
+                  Setelah masuk grup, kenalkan diri dan sebutkan kotamu supaya
+                  teman-teman yang tinggal di dekatmu bisa menyapa.
                 </p>
                 <a
                   href={whatsappInvite.groupInviteUrl}
@@ -113,80 +143,90 @@ export default function Join() {
                   rel="noopener noreferrer"
                   className="inline-flex rounded-lg bg-vfc-yellow px-6 py-2.5 font-semibold text-vfc-black transition-colors hover:bg-yellow-300"
                 >
-                  Join WhatsApp group
+                  Gabung grup WhatsApp
                 </a>
               </>
             ) : (
               <>
-                <h2 className="mb-3 text-2xl font-semibold text-vfc-yellow">Thanks, your submission is in.</h2>
+                <h2 className="mb-3 text-2xl font-semibold text-vfc-yellow">
+                  Terima kasih sudah mendaftar!
+                </h2>
                 <p className="text-vfc-muted">
-                  We received your details. Tim VFC bakal share the WhatsApp invite soon.
+                  Kami sudah menerima datamu. Tim VFC akan segera mengirimkan
+                  undangan grup WhatsApp.
                 </p>
               </>
             )}
           </div>
         ) : (
-          <form onSubmit={handleSubmit} className="space-y-4">
+          <form
+            onSubmit={handleSubmit}
+            className="grid gap-3 sm:grid-cols-2 sm:gap-4 [&>label:nth-child(n+3)]:col-span-full [&_input]:rounded-none [&_textarea]:rounded-none [&_select]:rounded-none"
+          >
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-vfc-white">Name</span>
+              <span className="mb-2 block text-sm font-medium text-vfc-white">
+                Nama
+              </span>
               <input
                 type="text"
+                autoComplete="name"
                 required
                 value={form.name}
                 onChange={(event) => updateField("name", event.target.value)}
                 className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
-                placeholder="Your name"
+                placeholder="Nama kamu"
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-vfc-white">City</span>
+              <span className="mb-2 block text-sm font-medium text-vfc-white">
+                Kota
+              </span>
               <input
                 type="text"
+                autoComplete="address-level2"
                 required
                 value={form.city}
                 onChange={(event) => updateField("city", event.target.value)}
                 className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
-                placeholder="Where are you based?"
+                placeholder="Kamu tinggal di kota mana?"
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-vfc-white">What do you do?</span>
-              <textarea
-                required
-                value={form.role}
-                onChange={(event) => updateField("role", event.target.value)}
-                rows={3}
-                className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
-                placeholder="Builder, designer, marketer, student, etc."
-              />
-            </label>
-
-            <label className="block">
-              <span className="mb-2 block text-sm font-medium text-vfc-white">WhatsApp number</span>
+              <span className="mb-2 block text-sm font-medium text-vfc-white">
+                Nomor WhatsApp
+              </span>
               <input
                 type="tel"
+                autoComplete="tel"
                 required
                 value={form.whatsapp}
-                onChange={(event) => updateField("whatsapp", event.target.value)}
+                onChange={(event) =>
+                  updateField("whatsapp", event.target.value)
+                }
                 className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
                 placeholder="+62 812 3456 7890"
               />
             </label>
 
             <label className="block">
-              <span className="mb-2 block text-sm font-medium text-vfc-white">How did you hear about us?</span>
+              <span className="mb-2 block text-sm font-medium text-vfc-white">
+                Dari mana kamu tahu VFC?
+              </span>
               <select
                 required
                 value={form.referralSource}
                 onChange={(event) => {
                   updateField("referralSource", event.target.value);
                   updateField("referralName", "");
+                  if (event.target.value === "bancakan") updateField("role", "");
                 }}
                 className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
               >
-                <option value="" disabled>Select an option…</option>
+                <option value="" disabled>
+                  Pilih salah satu…
+                </option>
                 {REFERRAL_SOURCES.map((source) => (
                   <option key={source.value} value={source.value}>
                     {source.label}
@@ -195,52 +235,74 @@ export default function Join() {
               </select>
             </label>
 
+            {form.referralSource !== "bancakan" && (
+              <label className="block">
+                <span className="mb-2 block text-sm font-medium text-vfc-white">
+                  Apa kegiatanmu sehari-hari?
+                </span>
+                <textarea
+                  required
+                  value={form.role}
+                  onChange={(event) => updateField("role", event.target.value)}
+                  rows={2}
+                  className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
+                  placeholder="Misalnya, saya mengajar matematika di SMP."
+                />
+              </label>
+            )}
+
             {form.referralSource === "friend" && (
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-vfc-white">Who referred you?</span>
+                <span className="mb-2 block text-sm font-medium text-vfc-white">
+                  Siapa yang mengajakmu?
+                </span>
                 <input
                   type="text"
                   value={form.referralName}
-                  onChange={(event) => updateField("referralName", event.target.value)}
+                  onChange={(event) =>
+                    updateField("referralName", event.target.value)
+                  }
                   className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
-                  placeholder="Their name or WhatsApp handle"
+                  placeholder="Nama atau nomor WhatsApp temanmu"
                 />
               </label>
             )}
 
             {form.referralSource === "other" && (
               <label className="block">
-                <span className="mb-2 block text-sm font-medium text-vfc-white">How did you find us?</span>
+                <span className="mb-2 block text-sm font-medium text-vfc-white">
+                  Ceritakan bagaimana kamu menemukan VFC
+                </span>
                 <input
                   type="text"
                   value={form.referralName}
-                  onChange={(event) => updateField("referralName", event.target.value)}
+                  onChange={(event) =>
+                    updateField("referralName", event.target.value)
+                  }
                   className="w-full rounded-lg border border-vfc-border bg-vfc-black px-4 py-2.5 text-vfc-white outline-none transition-colors focus:border-vfc-yellow"
-                  placeholder="e.g. Google search, blog post, event"
+                  placeholder="Misalnya, lewat Google, artikel, atau acara"
                 />
               </label>
             )}
 
-            <p className="text-sm text-vfc-muted">
-              Submit once to get the WhatsApp invite link. Referral context helps us keep onboarding trusted dan relevan.
-            </p>
-
             {error && (
-              <p className="text-sm text-red-400">{error}</p>
+              <p role="alert" className="col-span-full text-red-300">
+                {error}
+              </p>
             )}
 
             <button
               type="submit"
               disabled={loading}
-              className="inline-flex rounded-lg bg-vfc-yellow px-6 py-2.5 font-semibold text-vfc-black transition-colors hover:bg-yellow-300 disabled:cursor-not-allowed disabled:bg-vfc-border disabled:text-vfc-muted"
+              className="col-span-full cursor-pointer bg-vfc-yellow px-6 py-3 font-semibold text-vfc-black hover:bg-yellow-300 disabled:cursor-not-allowed disabled:bg-vfc-border disabled:text-vfc-muted"
             >
-              {loading ? "Submitting…" : "Express Interest"}
+              {loading ? "Mengirim…" : "Kirim pendaftaran"}
             </button>
           </form>
         )}
       </div>
 
-      <div className="space-y-4">
+      <div className="col-span-full grid gap-6 border-t border-vfc-border pt-6 md:grid-cols-3">
         <a
           href="https://x.com/vibefromcafe"
           target="_blank"
@@ -248,10 +310,16 @@ export default function Join() {
           className="group flex items-center justify-between rounded-xl border border-vfc-border bg-vfc-surface p-5 transition-colors hover:border-vfc-yellow"
         >
           <div>
-            <h2 className="text-lg font-semibold text-vfc-white group-hover:text-vfc-yellow">X (Twitter)</h2>
-            <p className="text-sm text-vfc-muted">Follow @vibefromcafe for chapter updates and AI support sessions.</p>
+            <h2 className="text-lg font-semibold text-vfc-white group-hover:text-vfc-yellow">
+              X (Twitter)
+            </h2>
+            <p className="text-sm text-vfc-muted">
+              Ikuti @vibefromcafe untuk kabar komunitas dan jadwal ngopi bareng.
+            </p>
           </div>
-          <span className="text-vfc-muted group-hover:text-vfc-yellow">&rarr;</span>
+          <span className="text-vfc-muted group-hover:text-vfc-yellow">
+            &rarr;
+          </span>
         </a>
 
         <a
@@ -261,10 +329,16 @@ export default function Join() {
           className="group flex items-center justify-between rounded-xl border border-vfc-border bg-vfc-surface p-5 transition-colors hover:border-vfc-yellow"
         >
           <div>
-            <h2 className="text-lg font-semibold text-vfc-white group-hover:text-vfc-yellow">Instagram</h2>
-            <p className="text-sm text-vfc-muted">Follow @vibefromcafe for cafe stories, event moments, and community highlights.</p>
+            <h2 className="text-lg font-semibold text-vfc-white group-hover:text-vfc-yellow">
+              Instagram
+            </h2>
+            <p className="text-sm text-vfc-muted">
+              Lihat foto acara dan cerita dari kafe di @vibefromcafe.
+            </p>
           </div>
-          <span className="text-vfc-muted group-hover:text-vfc-yellow">&rarr;</span>
+          <span className="text-vfc-muted group-hover:text-vfc-yellow">
+            &rarr;
+          </span>
         </a>
 
         <a
@@ -274,10 +348,16 @@ export default function Join() {
           className="group flex items-center justify-between rounded-xl border border-vfc-border bg-vfc-surface p-5 transition-colors hover:border-vfc-yellow"
         >
           <div>
-            <h2 className="text-lg font-semibold text-vfc-white group-hover:text-vfc-yellow">GitHub</h2>
-            <p className="text-sm text-vfc-muted">Contribute to the open source project.</p>
+            <h2 className="text-lg font-semibold text-vfc-white group-hover:text-vfc-yellow">
+              GitHub
+            </h2>
+            <p className="text-sm text-vfc-muted">
+              Bantu kami mengembangkan situs ini.
+            </p>
           </div>
-          <span className="text-vfc-muted group-hover:text-vfc-yellow">&rarr;</span>
+          <span className="text-vfc-muted group-hover:text-vfc-yellow">
+            &rarr;
+          </span>
         </a>
       </div>
     </div>

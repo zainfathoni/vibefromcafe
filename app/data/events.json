@@ -1,8 +1,22 @@
 [
   {
+    "id": "bancakan-jogjadevs-2026",
+    "title": "Bancakan JogjaDevs 2026",
+    "description": "Mampir ke stan Vibe From Cafe, yuk. Zulfikar dan Damar bakal cerita soal pakai AI buat jualan, mengajar, sampai cari kerja.",
+    "date": "2026-12-19",
+    "time": "08:30",
+    "endTime": "15:30",
+    "location": "Universitas Teknologi Yogyakarta, Jombor, Sleman",
+    "mapUrl": "https://google.com/maps/search/?api=1&query=-7.7475128%2C110.3554162&query_place_id=ChIJjcxH1_JYei4RDnVqATpwfLo",
+    "registrationUrl": "https://luma.com/y99gl57s?locale=id",
+    "status": "published",
+    "tags": ["Jogja"],
+    "createdAt": "2026-12-16T10:56:00.000Z"
+  },
+  {
     "id": "vfc-jogja-bukber-2026",
     "title": "VFC + Bukber Closingan Sebelum Syawal",
-    "description": "Sesi VFC+Bukber closingan sebelum Syawal. Sistemnya open bill, tapi boleh kalau mau list pesanan lebih awal biar pas mendekati buka puasa sudah selesai masak.",
+    "description": "Kami buka puasa bareng di Palagan. Supaya makanan siap pas azan, kami bisa pesan dulu dan bayar setelah makan.",
     "date": "2026-03-13",
     "time": "15:00",
     "location": "Bean Garden Palagan, Yogyakarta",
@@ -18,7 +32,7 @@
   {
     "id": "vfc-jogja-tycho-2026-06-02",
     "title": "VFC edisi Pameran Tycho",
-    "description": "Meetup VFC di The Bean Garden Palagan untuk berbagi dan melihat demo Tycho. Dijadwalkan mulai pukul 09.00 WIB hingga sore; peserta dapat datang sesuai waktu luang.",
+    "description": "Kami balik ke The Bean Garden Palagan buat lihat cara kerja Tycho. Yang belum bisa datang pagi boleh menyusul sampai sore.",
     "date": "2026-06-02",
     "time": "09:00",
     "location": "The Bean Garden Palagan, Yogyakarta",
@@ -35,10 +49,10 @@
   {
     "id": "vfc-bandung-kcd-2026-10-23",
     "title": "WFC Bandung Spesial KCD",
-    "description": "Ajakan coworking komunitas VFC Bandung edisi KCD, dijadwalkan mulai pukul 13.00 WIB. Lokasi pertemuan mengikuti tautan peta pada pengumuman.",
+    "description": "Sehari sebelum Kubernetes Community Days (KCD) Indonesia, teman-teman VFC Bandung janjian kerja bareng dari kafe mulai jam satu siang.",
     "date": "2026-10-23",
     "time": "13:00",
-    "location": "Bandung — lihat peta lokasi",
+    "location": "Bandung",
     "mapUrl": "https://maps.app.goo.gl/ZZWKzPN8XDqFVA3V8",
     "tags": [
       "VFC",
@@ -51,7 +65,7 @@
   {
     "id": "vfc-swe-growth-diy-2026-10-28",
     "title": "VFC x SWE Growth DIY",
-    "description": "Coworking dan ngobrol bersama komunitas VFC dan SWE Growth DIY di Garuda Spark Innovation Hub, Yogyakarta. Pengumuman mengundang peserta untuk datang atau menyusul mulai pukul 09.00 WIB.",
+    "description": "Kami kerja dan ngobrol bareng para pengembang perangkat lunak dari komunitas SWE Growth DIY di Jogja.",
     "date": "2026-10-28",
     "time": "09:00",
     "location": "Garuda Spark Innovation Hub, Yogyakarta",
@@ -68,7 +82,7 @@
   {
     "id": "vfc-gsih-sharing-2026-11-11",
     "title": "VFC edisi GSIH — Sharing dan Diskusi",
-    "description": "Pertemuan VFC di Garuda Spark Innovation Hub, Yogyakarta, dengan agenda sharing ulang talk oleh Zain, dilanjutkan ngobrol dan diskusi bersama. Dijadwalkan mulai pukul 09.00 WIB.",
+    "description": "Di Garuda Spark Innovation Hub (GSIH), Zain mengulang presentasinya. Setelah itu kami ngobrol bareng.",
     "date": "2026-11-11",
     "time": "09:00",
     "location": "Garuda Spark Innovation Hub, Yogyakarta",
@@ -87,9 +101,9 @@
     "title": "WFC Malang",
     "date": "2026-06-19",
     "time": "13:00",
-    "location": "Malang — lihat peta lokasi",
+    "location": "Malang",
     "mapUrl": "https://share.google/W9wLSVHXpkqXcuybN",
-    "description": "Ajakan WFC bersama di Malang, dengan teman-teman komunitas DevOps dan Infra. Dijadwalkan mulai pukul 13.00 WIB; lokasi mengikuti tautan pada pengumuman.",
+    "description": "Di Malang, kami janjian kerja dari kafe bareng teman-teman komunitas DevOps dan infrastruktur.",
     "status": "published",
     "tags": [
       "VFC",
@@ -105,7 +119,7 @@
     "time": "08:00",
     "location": "Jati Kopi, Jl. Talaga Bodas No.44, Bandung",
     "mapUrl": "https://maps.app.goo.gl/EkM3eR3hqCEFLUZo7",
-    "description": "WFC bersama di Jati Kopi, Bandung. Ajakan di grup mencantumkan pukul 08.00–20.30 WIB; peserta dapat datang sesuai waktu luang dan memesan makan atau minum masing-masing.",
+    "description": "Kami kerja dari Jati Kopi antara pukul 08.00 dan 20.30 WIB. Masing-masing pesan makanan dan minuman sendiri.",
     "status": "published",
     "tags": [
       "VFC",
@@ -121,7 +135,7 @@
     "time": "08:00",
     "location": "Ruangduduk Cafee, Jl. Wayang No.2, Bandung",
     "mapUrl": "https://maps.app.goo.gl/Rw2U6vAMaE3KvpA59",
-    "description": "WFC bersama di Ruangduduk Cafee, Bandung. Ajakan di grup mencantumkan pukul 08.00–20.30 WIB dan terbuka untuk peserta yang ingin datang sesuai waktu luang.",
+    "description": "Kali ini kami pilih Ruangduduk buat kerja bareng dari kafe. Teman-teman bisa mampir kapan saja dari pukul 08.00 sampai 20.30 WIB.",
     "status": "published",
     "tags": [
       "VFC",
@@ -135,9 +149,9 @@
     "title": "WFC Surabaya Pusat",
     "date": "2026-08-07",
     "time": "13:00",
-    "location": "Surabaya Pusat — lihat peta lokasi",
+    "location": "Surabaya Pusat",
     "mapUrl": "https://maps.app.goo.gl/6KoU8gvNWvodyHAX9",
-    "description": "Ajakan WFC bersama di Surabaya Pusat mulai pukul 13.00 WIB. Peserta di grup juga mengajak teman-teman lain untuk bergabung pada hari yang sama.",
+    "description": "Siang itu, teman-teman di Surabaya Pusat mengajak anggota grup yang senggang buat kerja bareng dari kafe.",
     "status": "published",
     "tags": [
       "VFC",
@@ -151,9 +165,9 @@
     "title": "VFC Solo — Ngopi dan WFC",
     "date": "2026-11-06",
     "time": "",
-    "location": "Solo — lihat peta lokasi",
+    "location": "Solo",
     "mapUrl": "https://maps.app.goo.gl/kvJMZDo9H1Y4yyed9",
-    "description": "Ngopi dan WFC bersama di Solo pada sore hingga malam hari. Lokasi disepakati lewat grup dan foto pertemuan dibagikan malam itu. Jam mulai tepat tidak tercatat.",
+    "description": "Teman-teman di Solo ngopi sambil kerja dari kafe sejak sore sampai malam. Jam mulai tepat tidak tercatat.",
     "status": "published",
     "tags": [
       "VFC",

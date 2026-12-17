@@ -1,6 +1,6 @@
 # Chapter presence verification
 
-Checked: 22 November 2026.
+Checked: 22 November 2026. Jabodetabek verified on 16 December 2026.
 
 The chapter index distinguishes local community groups from meetup presence.
 
@@ -9,7 +9,7 @@ The chapter index distinguishes local community groups from meetup presence.
 - Bandung: local group confirmed; October cafe meetup announcement observed.
 - Surabaya and Malang: one shared local group confirmed.
 - Kuala Lumpur, Malaysia: local group confirmed; cafe conversations observed.
-- Jakarta: meetup presence, including the official VFC pre-IDSW announcement for 20 November 2026. The existing public events API also lists VFC Jakarta Perdana on 22 April 2026 at Cartea Books & Bistro. A separate local group is not confirmed.
+- Jabodetabek: the group name in the owner's December screenshot confirms a local group for Jakarta and the surrounding area. The café directory lists Jakarta and Depok separately by city.
 
 Evidence: owner-authorized review of the locally synced VFC WhatsApp group roster and relevant group history, plus the public VFC account at https://x.com/vibefromcafe. Local history included activity through 21 November 2026; this was not a fresh full sync or an exhaustive census. No private message text, member identities, group identifiers, or invite links are published here.
 

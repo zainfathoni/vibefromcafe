@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { focusEventFromHash, getEventIdFromHash, resolveEventImage, resolveEventMapUrl } from "./events._index";
+import { focusEventFromHash, getEventIdFromHash, groupEvents, resolveEventImage, resolveEventMapUrl } from "./events._index";
 import type { Event } from "../data/types";
 
 function makeEvent(overrides: Partial<Event> = {}): Event {
@@ -16,6 +16,19 @@ function makeEvent(overrides: Partial<Event> = {}): Event {
     ...overrides,
   };
 }
+
+describe("groupEvents", () => {
+  it("keeps today's events until their end in Jakarta and lists recent history first", () => {
+    const old = makeEvent({ date: "2026-03-14" });
+    const morning = makeEvent({ time: "08:30", endTime: "15:30" });
+    const evening = makeEvent();
+    const next = makeEvent({ date: "2026-03-16" });
+    const events = [old, morning, evening, next];
+    expect(groupEvents(events, new Date("2026-03-15T08:29:59Z")).upcoming).toEqual([morning, evening, next]);
+    expect(groupEvents(events, new Date("2026-03-15T08:30:00Z")).past).toEqual([morning, old]);
+    expect(groupEvents(events, new Date("2026-03-15T17:00:00Z")).past).toEqual([evening, morning, old]);
+  });
+});
 
 describe("resolveEventImage", () => {
   it("returns event imageUrl when set", () => {

@@ -1,77 +1,69 @@
-import { Link } from "react-router";
-import type { MetaFunction } from "react-router";
+import { Link, type MetaFunction } from "react-router";
 import cafes from "../data/cafes.json";
-import { communities, jakartaMeetup } from "../data/chapters";
+import { communities } from "../data/chapters";
 
 export const meta: MetaFunction = () => [
-  { title: "Chapters — Vibe From Cafe" },
+  { title: "Komunitas — Vibe From Cafe" },
   {
     name: "description",
     content:
-      "Explore Vibe From Cafe communities in Jogja, Solo, Bandung, Surabaya, Malang, and Kuala Lumpur, plus meetups in Jakarta.",
+      "Cari grup VFC di Jogja, Solo, Bandung, Surabaya–Malang, Jabodetabek, atau Kuala Lumpur.",
   },
 ];
 
 export default function Chapters() {
   return (
-    <div className="max-w-6xl mx-auto px-4 py-10">
-      <h1 className="text-3xl font-bold text-vfc-white mb-2">Chapters</h1>
-      <p className="text-vfc-muted mb-10">
-        Find VFC in Jogja, Solo, Bandung, Surabaya, Malang, and Kuala Lumpur,
-        with meetup presence in Jakarta too. Local groups bring people together
-        to work, learn, and share from cafes.
-      </p>
-
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        {/* Jogja - Active */}
-        <Link
-          to="/chapters/jogja"
-          className="group relative overflow-hidden rounded-xl border-2 border-vfc-border bg-vfc-surface p-6 transition-all hover:border-vfc-yellow"
-        >
-          <div className="absolute top-3 right-3">
-            <span className="inline-flex items-center rounded-full border border-vfc-yellow/40 bg-vfc-yellow/10 px-2.5 py-0.5 text-xs font-medium text-vfc-yellow">
-              Active
-            </span>
-          </div>
-          <h2 className="mb-2 text-2xl font-bold text-vfc-white group-hover:text-vfc-yellow">
-            Jogja
-          </h2>
-          <p className="mb-3 text-sm text-vfc-muted">{cafes.length}+ cafes reviewed</p>
-          <p className="mb-4 text-sm text-vfc-muted">
-            The first VFC chapter. A thriving support circle for builders and
-            tech workers in the cultural heart of Java.
-          </p>
-          <span className="text-sm font-medium text-vfc-yellow">
-            Explore Jogja &rarr;
-          </span>
-        </Link>
-
-        {communities.map((community) => (
-          <div key={community.name} className="flex flex-col rounded-xl border border-vfc-border bg-vfc-surface p-6">
-            <p className="mb-3 text-xs font-medium text-vfc-yellow">Local group</p>
-            <h2 className="mb-2 text-2xl font-bold text-vfc-white">{community.name}</h2>
-            <p className="mb-4 text-sm text-vfc-muted">{community.description}</p>
-            <Link to="/join" className="mt-auto text-sm font-medium text-vfc-yellow hover:underline">
-              Join the community &rarr;
-            </Link>
-          </div>
+    <div className="mx-auto max-w-6xl px-4 py-10">
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <h1 className="page-title">Komunitas</h1>
+        <p className="max-w-md text-pretty text-vfc-muted">
+          Cari teman ngopi di kotamu. Kalau belum ada yang ngajak ketemu, kamu
+          juga boleh mulai duluan.
+        </p>
+      </header>
+      <div className="my-8 grid grid-cols-2 gap-2 md:grid-cols-[1.4fr_1fr_1fr]">
+        {[
+          ["jogja-meet", "Jogja"],
+          ["surabaya-malang", "Surabaya–Malang"],
+          ["jabodetabek", "Jakarta"],
+        ].map(([file, label]) => (
+          <figure key={file} className="first:col-span-2 md:first:col-span-1">
+            <img
+              className="aspect-[1.5] w-full object-cover grayscale md:h-60"
+              src={`/bancakan/assets/${file}.jpg`}
+              alt={`Teman-teman VFC ngopi bareng di ${label}`}
+            />
+            <figcaption className="w-fit bg-vfc-yellow px-2 py-1 font-mono text-xs font-semibold text-black uppercase sm:text-sm">
+              {label}
+            </figcaption>
+          </figure>
         ))}
-
-        <div className="flex flex-col rounded-xl border border-vfc-border bg-vfc-surface p-6">
-          <p className="mb-3 text-xs font-medium text-vfc-yellow">Meetup presence</p>
-          <h2 className="mb-2 text-2xl font-bold text-vfc-white">Jakarta</h2>
-          <p className="mb-4 text-sm text-vfc-muted">
-            {jakartaMeetup.description}
-          </p>
-          <Link to="/join" className="mt-auto text-sm font-medium text-vfc-yellow hover:underline">
-            Join the community &rarr;
-          </Link>
-        </div>
       </div>
-      <p className="mt-8 text-sm text-vfc-muted">
-        Presence checked on 22 November 2026. Local groups do not imply a regular
-        event schedule or a published cafe directory; Jogja currently has the
-        dedicated chapter page and cafe reviews.
+      <div className="divide-y divide-vfc-border border-y border-vfc-border">
+        {[
+          {
+            name: "Jogja",
+            description: `Grup pertama VFC. Teman-teman di Jogja sudah mengulas ${cafes.filter((cafe) => cafe.chapter === "jogja").length} kafe.`,
+          },
+          ...communities,
+        ].map((city) => (
+          <Link
+            key={city.name}
+            to={city.name === "Jogja" ? "/chapters/jogja" : "/join"}
+            className="group grid items-center gap-3 py-6 md:grid-cols-[1fr_1.5fr_auto] md:gap-8"
+          >
+            <h2 className="section-title group-hover:text-vfc-yellow">
+              {city.name}
+            </h2>
+            <p className="text-pretty text-vfc-muted">{city.description}</p>
+            <span className="font-semibold text-vfc-yellow group-hover:underline">
+              {city.name === "Jogja" ? "Jelajahi Jogja" : "Gabung VFC"} →
+            </span>
+          </Link>
+        ))}
+      </div>
+      <p className="mt-6 text-sm text-vfc-muted">
+        Terakhir kami cek pada 16 Desember 2026.
       </p>
     </div>
   );

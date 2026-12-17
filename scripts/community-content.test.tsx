@@ -3,7 +3,6 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { MemoryRouter } from "react-router";
 import Home from "../app/routes/_index";
 import Chapters from "../app/routes/chapters._index";
-import { communities, jakartaMeetup } from "../app/data/chapters";
 import events from "../app/data/events.json";
 import cafes from "../app/data/cafes.json";
 import { parseEventInput } from "../app/data/event-validation";
@@ -11,11 +10,11 @@ import { parseEventInput } from "../app/data/event-validation";
 describe("community content consistency", () => {
   it.each([Home, Chapters])("shows current communities without coming-soon placeholders", (Page) => {
     const html = renderToStaticMarkup(<MemoryRouter><Page /></MemoryRouter>);
-    for (const name of ["Jogja", ...communities.map((c) => c.name), jakartaMeetup.name]) {
+    for (const name of ["Jogja", "Solo", "Bandung", "Surabaya–Malang", "Jabodetabek", "Kuala Lumpur"]) {
       expect(html).toContain(name);
     }
-    expect(html).not.toMatch(/coming soon/i);
-    expect(html).toContain("Meetup presence");
+    expect(html).not.toMatch(/coming soon|segera hadir/i);
+    expect(html).not.toContain("Lokasi pertemuan");
   });
 
   it("keeps seed event IDs unique and validates backfilled logistics and cafe references", () => {

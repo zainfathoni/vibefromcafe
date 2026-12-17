@@ -116,6 +116,22 @@ function toRecord(header, row) {
   return record;
 }
 
+// Match the source text so new or corrected sheet notes still reach the sync PR.
+const translatedNotes = new Map([
+  ["Outdoor, kipas alami", "Duduk di luar, kena angin sepoi-sepoi."],
+  ["virtual office 400rb/bln", "Sewa kantor virtual Rp400.000 per bulan."],
+  ["50rb/hari", "Rp50.000 per hari."],
+  ["Lebih luas area outdoor-nya", "Area luar lebih luas daripada bagian dalam."],
+  ["Buka dari jam 7, colokan sedikit dan agak jauh dari meja", "Buka jam 7. Colokannya sedikit dan agak jauh dari meja."],
+  ["Buka dari jam 7", "Buka jam 7."],
+  ["Parkir mobil cuma 2 slot", "Tempat parkir cuma muat dua mobil."],
+  ["Parkir Mobil Banyak", "Tempat parkir mobil luas."],
+  ["2 slot", "Dua tempat parkir."],
+  ["3-4 slot", "Tiga sampai empat tempat parkir."],
+  ["Setiap sudut ada colokan, termasuk meja bersama. Area outdoor khusus smoking. Sayangnya toilet juga di dekat outdoor, sehingga bau rokoknya selalu masuk ke toilet", "Ada colokan di tiap sudut, termasuk di meja bersama. Toilet dekat area merokok di luar, jadi bau rokok masuk ke toilet."],
+  ["Parkir mobil cuma 3 slot. Dekat stasiun Tebet", "Dekat Stasiun Tebet. Tempat parkir cuma muat tiga mobil."],
+]);
+
 export function transformRows(rows, currentCafes) {
   const byName = new Map(
     currentCafes.map((cafe) => [normalizeLookup(cafe.name), cafe]),
@@ -126,6 +142,7 @@ export function transformRows(rows, currentCafes) {
     const name = row.Nama;
     const existingCafe = byName.get(normalizeLookup(name));
     const slug = existingCafe?.slug ?? slugify(name);
+    const note = toNullableString(row["Info Tambahan"]);
     const optionalLinks = {};
 
     if (usedSlugs.has(slug)) {
@@ -145,7 +162,7 @@ export function transformRows(rows, currentCafes) {
     return {
       slug,
       name,
-      chapter: "jogja",
+      chapter: toNullableString(row.Kota)?.toLowerCase() ?? existingCafe?.chapter ?? "unknown",
       map_location: toNullableString(row.Peta),
       ...optionalLinks,
       espresso_price: normalizePrice(row["Harga Espresso"]),
@@ -159,7 +176,7 @@ export function transformRows(rows, currentCafes) {
       has_private_room: parseYesNo(row["Ada Private Room"]),
       has_ac: parseYesNo(row["Ada Ruang AC"]),
       has_power_outlets: parseYesNo(row["Colokan listrik"]),
-      notes: toNullableString(row["Info Tambahan"]),
+      notes: translatedNotes.get(note) ?? note,
     };
   });
 }
