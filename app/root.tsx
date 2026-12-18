@@ -20,7 +20,7 @@ const SITE_DESCRIPTION =
   "Vibe From Cafe adalah komunitas buat siapa saja yang penasaran sama AI. Kami ketemu di kafe, kenalan, dan saling cerita soal pengalaman pakai AI sehari-hari.";
 // Bump ?v= when the image changes; WhatsApp and X cache previews by URL.
 const OG_IMAGE_URL = `${SITE_URL}og-image.png?v=meja`;
-const OG_IMAGE_ALT = "Kartu bertuliskan Ngopi bareng? di meja kafe, di samping secangkir kopi dan foto teman-teman VFC di Jogja";
+const OG_IMAGE_ALT = "Meja kafe dilihat dari atas: kartu bertuliskan Ngopi bareng? dikelilingi secangkir kopi, agenda, ponsel dengan grup WhatsApp VFC, kartu nama grup lokal, dan laptop";
 
 export const meta: MetaFunction = () => [
   { title: SITE_TITLE },
