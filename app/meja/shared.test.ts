@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from "vitest";
-import { focusEventFromHash, getEventIdFromHash, groupEvents, resolveEventImage, resolveEventMapUrl } from "./events._index";
+import { focusEventFromHash, getEventIdFromHash, groupEvents, resolveEventImage, resolveEventMapUrl } from "./shared";
 import type { Event } from "../data/types";
 
 function makeEvent(overrides: Partial<Event> = {}): Event {
