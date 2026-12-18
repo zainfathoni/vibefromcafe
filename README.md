@@ -13,7 +13,7 @@ The former plan to transfer this repository and rename it to `vibefromcafe/web` 
 ## Stack
 
 - [React Router v7](https://reactrouter.com/) — file-based routing, static export
-- [Tailwind CSS v4](https://tailwindcss.com/) — custom coffee/warm theme
+- [Tailwind CSS v4](https://tailwindcss.com/) — admin dashboard; the public pages use the "Meja" café-table design in `app/meja/`
 - [TypeScript](https://www.typescriptlang.org/)
 - [Cloudflare Pages](https://pages.cloudflare.com/) — static hosting
 

@@ -26,9 +26,10 @@
 - Admin events API also requires `X-Admin-Secret` header (checked in `functions/api/admin/auth.ts`)
 - Locally there's no Cloudflare Access, so `/admin` is accessible without auth when running `wrangler pages dev`
 
-## Theme
-- Dark theme with VFC brand colors defined in `app/app.css`
-- Custom colors: `vfc-black`, `vfc-yellow`, `vfc-white`, `vfc-surface`, `vfc-border`, `vfc-muted`
+## Design ("Meja")
+- The home page is a café table seen from above; each object links to a page. Other pages open as a paper sheet over the table (`app/meja/Meja.tsx`, styles in `app/meja/meja.css`, scoped under `.d-meja`).
+- Route files in `app/routes/` are thin wrappers that keep each page's `meta`; content, data helpers, and the event/join behavior live in `app/meja/shared.tsx`.
+- `/admin` keeps its plain dark dashboard and the `vfc-*` colors in `app/app.css`.
 
 ## Git Workflow
 - PRs are **squash-merged** into `main`

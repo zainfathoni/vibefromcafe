@@ -6,11 +6,12 @@ import {
   Outlet,
   Scripts,
   ScrollRestoration,
+  useLocation,
   useRouteError,
 } from "react-router";
 import type { LinksFunction, MetaFunction } from "react-router";
-import Nav from "./components/Nav";
-import Footer from "./components/Footer";
+import { Shell } from "./meja/Meja";
+import "./meja/meja.css";
 import "./app.css";
 
 const SITE_URL = "https://vibefromcafe.id/";
@@ -45,26 +46,10 @@ export const links: LinksFunction = () => [
   },
 ];
 
+// A plain stylesheet: the prerendered shell loads it before React hydrates,
+// so an onLoad media swap would never fire. display=swap keeps text visible.
 function GoogleFonts() {
-  return (
-    <>
-      {/* Load Google Fonts asynchronously to avoid render-blocking */}
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        media="print"
-        onLoad={(e) => {
-          (e.currentTarget as HTMLLinkElement).media = "all";
-        }}
-      />
-      <noscript>
-        <link
-          rel="stylesheet"
-          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-        />
-      </noscript>
-    </>
-  );
+  return <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Fraunces:opsz,wght@9..144,500;9..144,800&family=Instrument+Sans:wght@400;600&display=swap" />;
 }
 
 export function Layout({ children }: { children: React.ReactNode }) {
@@ -75,15 +60,12 @@ export function Layout({ children }: { children: React.ReactNode }) {
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <link rel="icon" type="image/png" href="/logos/vfc/cup.png" />
         <link rel="apple-touch-icon" href="/logos/vfc/cup.png" />
-        <link rel="preload" href="/fonts/barlow-condensed-normal.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
         <Meta />
         <Links />
         <GoogleFonts />
       </head>
       <body className="min-h-screen flex flex-col">
-        <Nav />
-        <main className="flex-1">{children}</main>
-        <Footer />
+        {children}
         <ScrollRestoration />
         <Scripts />
       </body>
@@ -91,19 +73,33 @@ export function Layout({ children }: { children: React.ReactNode }) {
   );
 }
 
+// The SPA shell is rendered once for "/", so path-dependent chrome lives here,
+// not in Layout. Admin keeps its plain dark dashboard.
+function Chrome({ children }: { children: React.ReactNode }) {
+  const { pathname } = useLocation();
+  if (pathname.startsWith("/admin")) return <main className="flex-1">{children}</main>;
+  return <Shell home={pathname === "/"}>{children}</Shell>;
+}
+
 export default function App() {
-  return <Outlet />;
+  return (
+    <Chrome>
+      <Outlet />
+    </Chrome>
+  );
 }
 
 export function ErrorBoundary() {
   const error = useRouteError();
   const missing = isRouteErrorResponse(error) && error.status === 404;
   return (
-    <div className="mx-auto max-w-6xl px-4 py-16">
-      <h1 className="mb-6 text-3xl font-semibold">
+    <Chrome>
+    <div>
+      <h1 className="m-h1">
         {missing ? "Halaman tidak ditemukan" : "Halaman gagal dimuat"}
       </h1>
-      <Link to="/" className="text-vfc-yellow hover:underline">Kembali ke beranda</Link>
+      <Link to="/" className="m-text">Kembali ke meja</Link>
     </div>
+    </Chrome>
   );
 }
