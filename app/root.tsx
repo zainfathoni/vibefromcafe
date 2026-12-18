@@ -18,7 +18,9 @@ const SITE_URL = "https://vibefromcafe.id/";
 const SITE_TITLE = "Vibe From Cafe | Ngopi bareng?";
 const SITE_DESCRIPTION =
   "Vibe From Cafe adalah komunitas buat siapa saja yang penasaran sama AI. Kami ketemu di kafe, kenalan, dan saling cerita soal pengalaman pakai AI sehari-hari.";
-const OG_IMAGE_URL = `${SITE_URL}og-image.png`;
+// Bump ?v= when the image changes; WhatsApp and X cache previews by URL.
+const OG_IMAGE_URL = `${SITE_URL}og-image.png?v=meja`;
+const OG_IMAGE_ALT = "Kartu bertuliskan Ngopi bareng? di meja kafe, di samping secangkir kopi dan foto teman-teman VFC di Jogja";
 
 export const meta: MetaFunction = () => [
   { title: SITE_TITLE },
@@ -26,12 +28,16 @@ export const meta: MetaFunction = () => [
   { property: "og:title", content: SITE_TITLE },
   { property: "og:description", content: SITE_DESCRIPTION },
   { property: "og:image", content: OG_IMAGE_URL },
+  { property: "og:image:width", content: "1200" },
+  { property: "og:image:height", content: "630" },
+  { property: "og:image:alt", content: OG_IMAGE_ALT },
   { property: "og:url", content: SITE_URL },
   { property: "og:type", content: "website" },
   { name: "twitter:card", content: "summary_large_image" },
   { name: "twitter:title", content: SITE_TITLE },
   { name: "twitter:description", content: SITE_DESCRIPTION },
   { name: "twitter:image", content: OG_IMAGE_URL },
+  { name: "twitter:image:alt", content: OG_IMAGE_ALT },
 ];
 
 export const links: LinksFunction = () => [
@@ -58,8 +64,10 @@ export function Layout({ children }: { children: React.ReactNode }) {
       <head>
         <meta charSet="utf-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" type="image/png" href="/logos/vfc/cup.png" />
-        <link rel="apple-touch-icon" href="/logos/vfc/cup.png" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <link rel="icon" type="image/png" sizes="32x32" href="/favicon.png" />
+        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+        <meta name="theme-color" content="#7b4a2c" />
         <Meta />
         <Links />
         <GoogleFonts />
