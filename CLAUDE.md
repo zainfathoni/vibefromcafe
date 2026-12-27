@@ -42,7 +42,7 @@
 - Pages: Home, Cafes, Chapters/Jogja, Events, Join, About, Admin
 - Static site (no SSR) — deployed to Cloudflare Pages
 - Wrangler config in `wrangler.toml`
-- **Do NOT put non-route files (e.g. CLAUDE.md) in `app/routes/`** — `flatRoutes()` treats every file there as a route
+- **Do NOT put non-route files (e.g. CLAUDE.md) in `app/routes/`** — `flatRoutes()` treats every file there as a route, except `*.test.ts` and `*.test.tsx` (ignored in `app/routes.ts`)
 
 ## Routes
 - `admin.tsx` is a **layout route** — renders `<Outlet />` for child routes
