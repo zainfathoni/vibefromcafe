@@ -13,6 +13,13 @@ function renderAdmin() {
   );
 }
 
+// Search one submission's row. A page-wide link query checks every cafe in the directory too.
+async function findSubmissionLink(submitter: string, name: string) {
+  const row = (await screen.findByText(submitter)).closest("tr");
+  if (!row) throw new Error(`No table row for ${submitter}`);
+  return within(row).getByRole("link", { name });
+}
+
 type MockSubmission = {
   id: string;
   name: string;
@@ -238,11 +245,7 @@ describe("admin route", () => {
 
     renderAdmin();
 
-    const whatsappLink = await screen.findByRole(
-      "link",
-      { name: "0812-3456-789" },
-      { timeout: 5000 },
-    );
+    const whatsappLink = await findSubmissionLink("Invite Target", "0812-3456-789");
     expect(whatsappLink).toHaveAttribute("target", "_blank");
     expect(whatsappLink).toHaveAttribute(
       "href",
@@ -274,7 +277,7 @@ describe("admin route", () => {
 
       renderAdmin();
 
-      const whatsappLink = await screen.findByRole("link", { name: "628120000111" });
+      const whatsappLink = await findSubmissionLink("Click Invite", "628120000111");
       await userEvent.click(whatsappLink);
 
       expect(fetchMock).toHaveBeenCalledWith(
@@ -306,7 +309,7 @@ describe("admin route", () => {
 
     renderAdmin();
 
-    const whatsappLink = await screen.findByRole("link", { name: "628120000111" });
+    const whatsappLink = await findSubmissionLink("Already Approved", "628120000111");
     await userEvent.click(whatsappLink);
 
     expect(fetchMock).not.toHaveBeenCalledWith(
